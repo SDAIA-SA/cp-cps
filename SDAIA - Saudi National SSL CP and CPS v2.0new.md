@@ -644,8 +644,8 @@ Meaningful changes to this CP and CPS will be shown by a new version number and 
 
 **Applicant Representative:** A natural person or human sponsor who is either the Applicant, employed by the Applicant, or an authorized agent who has express authority to represent the Applicant:
 
-i. who signs and submits or approves a Certificate request on behalf of the Applicant, and/or
-ii. who signs and submits a Subscriber Agreement on behalf of the Applicant, and/or
+i. who signs and submits or approves a Certificate request on behalf of the Applicant, and/or  
+ii. who signs and submits a Subscriber Agreement on behalf of the Applicant, and/or  
 iii. who acknowledges the Terms of Use on behalf of the Applicant when the Applicant is an Affiliate of the CA, or is the CA.
 
 **Application Software Supplier:** A supplier of Internet browser software or other relying‐party application software that displays or uses Certificates and incorporates Root Certificates.
@@ -715,9 +715,9 @@ Certificate Problem Report: Complaint of suspected Key Compromise, Certificate m
 
 **Domain Name Registrant:** Sometimes referred to as the “owner” of a Domain Name, but more properly the person(s) or entity(ies) registered with a Domain Name Registrar as having the right to control how a Domain Name is used, such as the natural person or Legal Entity that is listed as the “Registrant” by WHOIS or the Domain Name Registrar.
 
-**Domain Name Registrar:** A person or entity that registers Domain Names under the auspices of or by agreement with:
-i. the Internet Corporation for Assigned Names and Numbers (ICANN),
-ii. a national Domain Name authority/registry, or
+**Domain Name Registrar:** A person or entity that registers Domain Names under the auspices of or by agreement with:  
+i. the Internet Corporation for Assigned Names and Numbers (ICANN),  
+ii. a national Domain Name authority/registry, or  
 iii. a Network Information Center (including their affiliates, contractors, delegates, successors, or assignees).
 
 **Enterprise RA:** An employee or agent of an organization unaffiliated with the CA who authorizes the issuance of Certificates to that organization.
@@ -758,7 +758,8 @@ iii. a Network Information Center (including their affiliates, contractors, dele
 
 **OCSP Responder**: An online server operated under the authority of the CA and connected to its Repository for processing Certificate status requests. See also Online Certificate Status Protocol.
 
-**Onion Domain Name**: A Fully Qualified Domain Name ending with the RFC 7686 “.onion” Special‐Use Domain Name. For example, 2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion is an Onion Domain Name, whereas torproject.org is not an Onion Domain Name.
+**Onion Domain Name**: A Fully Qualified Domain Name ending with the RFC 7686 “.onion” Special‐Use Domain Name. For example,  
+2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion is an Onion Domain Name, whereas torproject.org is not an Onion Domain Name.
 
 **Online Certificate Status Protocol**: An online Certificate‐checking protocol that enables relying‐party application software to determine the status of an identified Certificate. See also OCSP Responder.
 
