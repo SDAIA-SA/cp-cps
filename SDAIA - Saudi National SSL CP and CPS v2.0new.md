@@ -226,7 +226,7 @@ A digitally signed copy of this document shall be published at <https://ssl.gov.
   - [6.8 Time-stamping](#6-8-time-stamping)
 - [7. Certificate, CRL, and OCSP Profiles](#7-certificate-crl-and-ocsp-profiles)
   - [7.1 Certificate Profile](#7-1-certificate-profile)
-    - [7.3.1 Version Numbers](#7-3-1-version-numbers)
+    - [7.1.1 Version Numbers](#7-1-1-version-numbers)
     - [7.1.2 Certificate Extensions](#7-1-2-certificate-extensions)
     - [7.1.3 Algorithm Object Identifiers](#7-1-3-algorithm-object-identifiers)
     - [7.1.4 Name Forms](#7-1-4-name-forms)
@@ -236,7 +236,7 @@ A digitally signed copy of this document shall be published at <https://ssl.gov.
     - [7.1.8 Policy Qualifiers Syntax and Semantics](#7-1-8-policy-qualifiers-syntax-and-semantics)
     - [7.1.9 Processing Semantics for the Critical Certificate Policies Extension](#7-1-9-processing-semantics-for-the-critical-certificate-policies-extension)
   - [7.2 CRL Profile](#7-2-crl-profile)
-    - [7.3.1 Version Numbers](#7-3-1-version-numbers)
+    - [7.2.1 Version Numbers](#7-2-1-version-numbers)
     - [7.2.2 CRL and CRL Entry Extensions](#7-2-2-crl-and-crl-entry-extensions)
   - [7.3 OCSP Profile](#7-3-ocsp-profile)
     - [7.3.1 Version Numbers](#7-3-1-version-numbers)
@@ -2448,12 +2448,12 @@ Archived audit logs (as outlined in Section 5.5.1 shall be retained for at least
 
 Additionally, the Saudi National SSL shall retain, for at least two (2) years:
 
-1.  All archived documentation related to the security of Certificate Systems, Certificate Management Systems, the RA system, the Saudi National SSL Root CA System, the Saudi National SSL CA system (as outlined in Section 5.5.1); and
-2.  All archived documentation relating to the verification, issuance, and revocation of Certificate requests and Certificates (as outlined in Section 5.5.1) after the later occurrence of:
+1.All archived documentation related to the security of Certificate Systems, Certificate Management Systems, the RA system, the Saudi National SSL Root CA System, the Saudi National SSL CA system (as outlined in Section 5.5.1); and
+2.All archived documentation relating to the verification, issuance, and revocation of Certificate requests and Certificates (as outlined in Section 5.5.1) after the later occurrence of:
 
-1\. such records and documentation were last relied upon in the verification, issuance, or revocation of Certificate requests and Certificates; or
+	1\. such records and documentation were last relied upon in the verification, issuance, or revocation of Certificate requests and Certificates; or
 
-2\. the expiration of the Subscriber Certificates relying upon such records and documentation.
+	2\. the expiration of the Subscriber Certificates relying upon such records and documentation.
 
 <a id="5-5-3-protection-of-archive"></a>
 ### 5.5.3 Protection of Archive
@@ -2512,20 +2512,20 @@ The Saudi National SSL has documented business continuity and disaster recovery 
 The business continuity plan must include:
 
 1.  The conditions for activating the plan,
-    1.  Emergency procedures,
-    2.  Fallback procedures,
-2.  Resumption procedures,
-3.  A maintenance schedule for the plan;
-4.  Awareness and education requirements;
-5.  The responsibilities of the individuals;
-6.  Recovery time objective (RTO);
-7.  Regular testing of contingency plans.
-8.  The CA’s plan to maintain or restore the CA’s business operations in a timely manner following interruption to or failure of critical business processes
-9.  A requirement to store critical cryptographic materials (i.e., secure cryptographic device and activation materials) at an alternate location;
-10. What constitutes an acceptable system outage and recovery time
-11. How frequently backup copies of essential business information and software are taken;
-12. The distance of recovery facilities to the CA’s main site; and
-13. Procedures for securing its facility to the extent possible during the period of time following a disaster and prior to restoring a secure environment either at the original or a remote site.
+2.  Emergency procedures,
+3.  Fallback procedures,
+4.  Resumption procedures,
+5.  A maintenance schedule for the plan;
+6.  Awareness and education requirements;
+7.  The responsibilities of the individuals;
+8.  Recovery time objective (RTO);
+9.  Regular testing of contingency plans.
+10.  The CA’s plan to maintain or restore the CA’s business operations in a timely manner following interruption to or failure of critical business processes
+11.  A requirement to store critical cryptographic materials (i.e., secure cryptographic device and activation materials) at an alternate location;
+12. What constitutes an acceptable system outage and recovery time
+13. How frequently backup copies of essential business information and software are taken;
+14. The distance of recovery facilities to the CA’s main site; and
+15. Procedures for securing its facility to the extent possible during the period of time following a disaster and prior to restoring a secure environment either at the original or a remote site.
 
 <a id="5-7-2-computing-resources-software-andor-data-are-corrupted"></a>
 ### 5.7.2 Computing Resources, Software, and/or Data Are Corrupted
@@ -2665,12 +2665,14 @@ The following are algorithm types and key sizes for CAs and End Entity certifica
 
 **Root CA Certificate**
 
+|-------------------------|------------|
 | Digest algorithm        | SHA‐512    |
 |-------------------------|------------|
 | RSA modulus size (bits) | 4096 bits  |
 
 **Issuing CA and End Entity Certificates**
 
+|-------------------------|------------|
 | Digest algorithm        | SHA-256    |
 |-------------------------|------------|
 | RSA modulus size (bits) | 3072 bits  |
@@ -2689,9 +2691,9 @@ For Saudi National SSL Root CA:
 
 -   The Saudi National SSL Root CA sets key usage and extended key usage limitations of its Saudi National SSL CA Certificate via the X.509 v3 Key Usage and Extended Key Usage Fields.
 -   Private Keys corresponding to Root Certificates are not used to sign Certificates except in the following cases:
-1.  Self-signed Certificates to represent the Root CA itself;
-2.  Certificates for Subordinate/Issuing CAs;
-3.  Certificates for CRL verification.
+	1.  Self-signed Certificates to represent the Root CA itself;
+	2.  Certificates for Subordinate/Issuing CAs;
+	3.  Certificates for CRL verification.
 -   Key Usage or extended key usage for the Saudi National SSL Root CA Certificate and the Saudi National SSL CA Certificate are set as per the profiles defined in Appendix A of this CP and CPS.
 -   Any other use not specified is prohibited.
 
@@ -3072,10 +3074,9 @@ The Saudi National SSL issues X.509 version two (v2) CRLs in compliance with RFC
 
 CRLs have the following extensions:
 
-| CRL Number:                   | Monotonically increasing serial number for each CRL                               |
-|-------------------------------|-----------------------------------------------------------------------------------|
-| Authority Key Identifier:     | AKI of the issuing CA for chaining/validation requirements                        |
-| Reason Code:                  | Specify reason for revocation in list of reason codes in section 7.2, if included |
+| **CRL Number:**                   | Monotonically increasing serial number for each CRL                               |
+| **Authority Key Identifier:**     | AKI of the issuing CA for chaining/validation requirements                        |
+| **Reason Code:**                  | Specify reason for revocation in list of reason codes in section 7.2, if included |
 
 When possible, the Saudi National SSL must use Delta CRLs.
 <a id="7-3-ocsp-profile"></a>
@@ -3133,11 +3134,11 @@ The Saudi National SSL completes a compliance audit to ensure compliance with th
 ## 8.2 Identity and Qualifications of Assessor
 
 A Qualified Auditor performs the audit under the Saudi National SSL. A Qualified Auditor means a natural person, Legal Entity, or group of natural persons or Legal Entities that collectively possess the following qualifications and skills:
-Independence from the subject of the audit;
-The ability to conduct an audit that addresses the criteria specified in an Eligible Audit Scheme; refer to Section 8.4, Baseline Requirements
-Employs individuals who have proficiency in examining Public Key Infrastructure technology, information security tools and techniques, information technology, security auditing, and the third-party attestation function;
-Certified, accredited, licensed (i.e., licensed WebTrust auditor), or otherwise assessed as meeting the qualification requirements of auditors under the audit scheme; and
-Bound by law, government regulation, or professional code of ethics.
+- Independence from the subject of the audit;
+- The ability to conduct an audit that addresses the criteria specified in an Eligible Audit Scheme; refer to Section 8.4, Baseline Requirements
+- Employs individuals who have proficiency in examining Public Key Infrastructure technology, information security tools and techniques, information technology, security auditing, and the third-party attestation function;
+- Certified, accredited, licensed (i.e., licensed WebTrust auditor), or otherwise assessed as meeting the qualification requirements of auditors under the audit scheme; and
+- Bound by law, government regulation, or professional code of ethics.
 
 The CA PA appoints a Qualified Auditor, a Licensed WebTrust Practitioner, to perform such compliance audits as a primary responsibility.
 <a id="8-3-assessors-relationship-to-assessed-entity"></a>
