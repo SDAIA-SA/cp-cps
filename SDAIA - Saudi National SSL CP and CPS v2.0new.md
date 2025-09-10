@@ -81,12 +81,12 @@ A digitally signed copy of this document shall be published at <https://ssl.gov.
   - [4.3 Certificate Issuance](#4-3-certificate-issuance)
     - [4.3.1 CA Actions during Certificate Issuance](#4-3-1-ca-actions-during-certificate-issuance)
     - [4.3.1.1 Linting of to-be-signed Certificate content](#4-3-1-1-4311linting-of-to-be-signed-certificate-content)
-    - [4312 Linting of issued Certificates](#4312-linting-of-issued-certificates)
+    - [4.3.1.2 Linting of issued Certificates](#4-3-1-2-linting-of-issued-certificates)
     - [4.3.2 Notification to Subscriber by the CA of Issuance of Certificate](#4-3-2-notification-to-subscriber-by-the-ca-of-issuance-of-certificate)
   - [4.4 Certificate Acceptance](#4-4-certificate-acceptance)
     - [4.4.1 Conduct Constituting Certificate Acceptance](#4-4-1-conduct-constituting-certificate-acceptance)
     - [4.4.2 Publication of the Certificate by the CA](#4-4-2-publication-of-the-certificate-by-the-ca)
-    - [4.8.6 Notification of Certificate Issuance by the CA to other Entities](#4-8-6-notification-of-certificate-issuance-by-the-ca-to-other-entities)
+    - [4.4.3 Notification of Certificate Issuance by the CA to other Entities](#4-4-3-notification-of-certificate-issuance-by-the-ca-to-other-entities)
   - [4.5 Key Pair and Certificate Usage](#4-5-key-pair-and-certificate-usage)
     - [4.5.1 Subscriber Private Key and Certificate Usage](#4-5-1-subscriber-private-key-and-certificate-usage)
     - [4.5.2 Relying Party Public Key and Certificate Usage](#4-5-2-relying-party-public-key-and-certificate-usage)
@@ -94,10 +94,10 @@ A digitally signed copy of this document shall be published at <https://ssl.gov.
     - [4.6.1 Circumstances for Renewal](#4-6-1-circumstances-for-renewal)
     - [4.6.2 Who May Request Renewal](#4-6-2-who-may-request-renewal)
     - [4.6.3 Processing Certificate Renewal Requests](#4-6-3-processing-certificate-renewal-requests)
-    - [4.8.4 Notification of New Certificate Issuance to Subscriber](#4-8-4-notification-of-new-certificate-issuance-to-subscriber)
+    - [4.6.4 Notification of New Certificate Issuance to Subscriber](#4-6-4-notification-of-new-certificate-issuance-to-subscriber)
     - [4.6.5 Conduct Constituting Acceptance of a Renewal Certificate](#4-6-5-conduct-constituting-acceptance-of-a-renewal-certificate)
     - [4.6.6 Publication Of The Renewal Certificate by CA](#4-6-6-publication-of-the-renewal-certificate-by-ca)
-    - [4.8.6 Notification of Certificate Issuance by the CA to Other Entities](#4-8-6-notification-of-certificate-issuance-by-the-ca-to-other-entities)
+    - [4.6.7 Notification of Certificate Issuance by the CA to Other Entities](#4-6-7-notification-of-certificate-issuance-by-the-ca-to-other-entities)
   - [4.7 Certificate Re-Key](#4-7-certificate-re-key)
     - [4.7.1 Circumstances for Certificate Re-key](#4-7-1-circumstances-for-certificate-re-key)
     - [4.7.2 Who May Request Certification of a New Public Key](#4-7-2-who-may-request-certification-of-a-new-public-key)
@@ -105,7 +105,7 @@ A digitally signed copy of this document shall be published at <https://ssl.gov.
     - [4.7.4 Notification of Re-Keyed Certificate Issuance to Subscriber](#4-7-4-notification-of-re-keyed-certificate-issuance-to-subscriber)
     - [4.7.5 Conduct Constituting Acceptance of a Re-keyed Certificate](#4-7-5-conduct-constituting-acceptance-of-a-re-keyed-certificate)
     - [4.7.6 Publication of the Re-keyed Certificate by the CA](#4-7-6-publication-of-the-re-keyed-certificate-by-the-ca)
-    - [4.8.6 Notification of Certificate Issuance by the CA to Other Entities](#4-8-6-notification-of-certificate-issuance-by-the-ca-to-other-entities)
+    - [4.7.7 Notification of Certificate Issuance by the CA to Other Entities](#4-7-7-notification-of-certificate-issuance-by-the-ca-to-other-entities)
   - [4.8 Certificate Modification](#4-8-certificate-modification)
     - [4.8.1 Circumstances for Certificate Modification](#4-8-1-circumstances-for-certificate-modification)
     - [4.8.2 Who May Request Certificate Modification](#4-8-2-who-may-request-certificate-modification)
@@ -638,23 +638,17 @@ Meaningful changes to this CP and CPS will be shown by a new version number and 
 ## 1.6 Definitions and Acronyms
 
 
-**Affiliate:** A corporation, partnership, joint venture, or other entity controlling, controlled by, or
-
-under common control with another entity, or an agency, department, political subdivision, or any entity operating under the direct control of a Government Entity.
+**Affiliate:** A corporation, partnership, joint venture, or other entity controlling, controlled by, or under common control with another entity, or an agency, department, political subdivision, or any entity operating under the direct control of a Government Entity.
 
 **Applicant:** The natural person or Legal Entity that applies for (or seeks renewal of) a Certificate. Once the Certificate is issued, the Applicant is referred to as the Subscriber. For Certificates issued to devices, the Applicant is the entity that controls or operates the device named in the Certificate, even if the device is sending the actual Certificate request.
 
-**Applicant Representative:** A natural person or human sponsor who is either the Applicant,
-
-employed by the Applicant, or an authorized agent who has express authority to represent the Applicant:
+**Applicant Representative:** A natural person or human sponsor who is either the Applicant, employed by the Applicant, or an authorized agent who has express authority to represent the Applicant:
 
 i. who signs and submits or approves a Certificate request on behalf of the Applicant, and/or
 
 ii. who signs and submits a Subscriber Agreement on behalf of the Applicant, and/or
 
-iii. who acknowledges the Terms of Use on behalf of the Applicant when the Applicant is an
-
-Affiliate of the CA, or is the CA.
+iii. who acknowledges the Terms of Use on behalf of the Applicant when the Applicant is an Affiliate of the CA, or is the CA.
 
 **Application Software Supplier:** A supplier of Internet browser software or other relying‐party application software that displays or uses Certificates and incorporates Root Certificates.
 
@@ -670,33 +664,20 @@ Affiliate of the CA, or is the CA.
 
 **Automatic Certificate Management Environment (ACME) protocol:** Is a protocol that makes it possible to automate the issuance and renewal of certificates, all without human interaction.
 
-**Base Domain Name:** The portion of an applied‐for FQDN that is the first Domain Name node left of a registry‐controlled or public suffix plus the registry‐controlled or public suffix
+**Base Domain Name:** The portion of an applied‐for FQDN that is the first Domain Name node left of a registry‐controlled or public suffix plus the registry‐controlled or public suffix (e.g., “example.co.uk” or “example.com”). For FQDNs where the right‐most Domain Name node is a gTLD having ICANN Specification 13 in its registry agreement, the gTLD itself may be used as the Base Domain Name.
 
-(e.g., “example.co.uk” or “example.com”). For FQDNs where the right‐most Domain Name node is a gTLD having ICANN Specification 13 in its registry agreement, the gTLD itself may be used as the Base Domain Name.
-
-**CAA:** From RFC 8659 (http://tools.ietf.org/html/rfc8659): “The Certification Authority
-
-Authorization (CAA) DNS Resource Record allows a DNS domain name holder to specify one or more Certification Authorities (CAs) authorized to issue Certificates for that domain name. CAA Resource Records allow a public CA to implement additional controls to reduce the risk of unintended Certificate mis‐issue.”
+**CAA:** From RFC 8659 (http://tools.ietf.org/html/rfc8659): “The Certification Authority Authorization (CAA) DNS Resource Record allows a DNS domain name holder to specify one or more Certification Authorities (CAs) authorized to issue Certificates for that domain name. CAA Resource Records allow a public CA to implement additional controls to reduce the risk of unintended Certificate mis‐issue.”
 
 **CA Key Pair:** A Key Pair where the Public Key appears as the Subject Public Key Info in one or more Root CA Certificate(s) and/or Subordinate CA Certificate(s).
 
-**Certificate:** An electronic document that uses a digital signature to bind a public key and an
+**Certificate:** An electronic document that uses a digital signature to bind a public key and an identity.
 
-identity.
-
-**Certificate Data:** Certificate requests and data related thereto (whether obtained from the
-
-Applicant or otherwise) in the CA’s possession or control or to which the CA has access.
+**Certificate Data:** Certificate requests and data related thereto (whether obtained from the Applicant or otherwise) in the CA’s possession or control or to which the CA has access.
 
 **Certificate Management Process:** Processes, practices, and procedures associated with the use of keys, software, and hardware by which the CA verifies Certificate Data, issues Certificates, maintains a Repository, and revokes Certificates.
 
-**Certificate Policy:** A set of rules that indicates the applicability of a named Certificate to a
-
-particular community and/or PKI implementation with common security requirements.
-
-Certificate Problem Report: Complaint of suspected Key Compromise, Certificate misuse, or
-
-other types of fraud, compromise, misuse, or inappropriate conduct related to Certificates.
+**Certificate Policy:** A set of rules that indicates the applicability of a named Certificate to a particular community and/or PKI implementation with common security requirements.
+Certificate Problem Report: Complaint of suspected Key Compromise, Certificate misuse, or other types of fraud, compromise, misuse, or inappropriate conduct related to Certificates.
 
 **Certificate Problem Report:** Complaint of suspected Key Compromise, Certificate misuse, or other types of fraud, compromise, misuse, or inappropriate conduct related to Certificates.
 
@@ -708,15 +689,11 @@ other types of fraud, compromise, misuse, or inappropriate conduct related to Ce
 
 **Certification Practice Statement:** One of several documents forming the governance framework in which Certificates are created, issued, managed, and used.
 
-**Control:** “Control” (and its correlative meanings, “controlled by” and “under common control
-
-with”) means the possession, directly or indirectly, of the power to (1) direct the management, personnel, finances, or plans of such entity; (2) control the election of a majority of the directors; or (3) vote that portion of voting shares required for “control” under the law of the entity’s Jurisdiction of Incorporation or Registration but in no case less than 10%.
+**Control:** “Control” (and its correlative meanings, “controlled by” and “under common control with”) means the possession, directly or indirectly, of the power to (1) direct the management, personnel, finances, or plans of such entity; (2) control the election of a majority of the directors; or (3) vote that portion of voting shares required for “control” under the law of the entity’s Jurisdiction of Incorporation or Registration but in no case less than 10%.
 
 **Country:** Either a member of the United Nations OR a geographic region recognized as a Sovereign State by at least two UN member nations.
 
-**Cross‐Certified Subordinate CA Certificate:** A Certificate that is used to establish a trust
-
-relationship between two CAs.
+**Cross‐Certified Subordinate CA Certificate:** A Certificate that is used to establish a trust relationship between two CAs.
 
 **CSPRNG:** A random number generator intended for use in a cryptographic system.
 
@@ -741,14 +718,9 @@ relationship between two CAs.
 **Domain Name Registrant:** Sometimes referred to as the “owner” of a Domain Name, but more properly the person(s) or entity(ies) registered with a Domain Name Registrar as having the right to control how a Domain Name is used, such as the natural person or Legal Entity that is listed as the “Registrant” by WHOIS or the Domain Name Registrar.
 
 **Domain Name Registrar:** A person or entity that registers Domain Names under the auspices of or by agreement with:
-
 i. the Internet Corporation for Assigned Names and Numbers (ICANN),
-
 ii. a national Domain Name authority/registry, or
-
-iii. a Network Information Center (including their affiliates, contractors, delegates, successors,
-
-or assignees).
+iii. a Network Information Center (including their affiliates, contractors, delegates, successors, or assignees).
 
 **Enterprise RA:** An employee or agent of an organization unaffiliated with the CA who authorizes the issuance of Certificates to that organization.
 
@@ -760,19 +732,13 @@ or assignees).
 
 **High-Risk Certificate Request:** A Request that the CA flags for additional scrutiny by reference to internal criteria and databases maintained by the CA, which may include names at higher risk for phishing or other fraudulent usage, names contained in previously rejected Certificate requests or revoked Certificates, names listed on the Miller Smiles phishing list or the Google Safe Browsing list, or names that the CA identifies using its risk‐mitigation criteria.
 
-**Internal Name:** A string of characters (not an IP address) in a Common Name or Subject
-
-Alternative Name field of a Certificate that cannot be verified as globally unique within the public DNS at the time of Certificate issuance because it does not end with a Top Level Domain registered in IANA’s Root Zone Database.
+**Internal Name:** A string of characters (not an IP address) in a Common Name or Subject Alternative Name field of a Certificate that cannot be verified as globally unique within the public DNS at the time of Certificate issuance because it does not end with a Top Level Domain registered in IANA’s Root Zone Database.
 
 **IP Address**: A 32‐bit or 128‐bit number assigned to a device that uses the Internet Protocol for communication.
 
-**IP Address Contact**: The person(s) or entity(ies) registered with an IP Address Registration
+**IP Address Contact**: The person(s) or entity(ies) registered with an IP Address Registration Authority as having the right to control how one or more IP Addresses are used.
 
-Authority as having the right to control how one or more IP Addresses are used.
-
-**IP Address Registration Authority**: The Internet Assigned Numbers Authority (IANA) or a
-
-Regional Internet Registry (RIPE, APNIC, ARIN, AfriNIC, LACNIC).
+**IP Address Registration Authority**: The Internet Assigned Numbers Authority (IANA) or a Regional Internet Registry (RIPE, APNIC, ARIN, AfriNIC, LACNIC).
 
 **Issuing CA**: In relation to a particular Certificate, the CA that issued the Certificate. This could be either a Root CA or a Subordinate CA.
 
@@ -782,9 +748,7 @@ Regional Internet Registry (RIPE, APNIC, ARIN, AfriNIC, LACNIC).
 
 **Key Pair**: The Private Key and its associated Public Key.
 
-**LDH Label**: From RFC 5890 (http://tools.ietf.org/html/rfc5890): “A string consisting of ASCII
-
-letters, digits, and the hyphen with the further restriction that the hyphen cannot appear at the beginning or end of the string. Like all DNS labels, its total length must not exceed 63 octets.”
+**LDH Label**: From RFC 5890 (http://tools.ietf.org/html/rfc5890): “A string consisting of ASCII letters, digits, and the hyphen with the further restriction that the hyphen cannot appear at the beginning or end of the string. Like all DNS labels, its total length must not exceed 63 octets.”
 
 **Legal Entity**: An association, corporation, partnership, proprietorship, trust, government entity, or other entity with legal standing in a country’s legal system.
 
@@ -796,13 +760,9 @@ letters, digits, and the hyphen with the further restriction that the hyphen can
 
 **OCSP Responder**: An online server operated under the authority of the CA and connected to its Repository for processing Certificate status requests. See also Online Certificate Status Protocol.
 
-**Onion Domain Name**: A Fully Qualified Domain Name ending with the RFC 7686 “.onion”
+**Onion Domain Name**: A Fully Qualified Domain Name ending with the RFC 7686 “.onion” Special‐Use Domain Name. For example, 2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion is an Onion Domain Name, whereas torproject.org is not an Onion Domain Name.
 
-Special‐Use Domain Name. For example, 2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion is an Onion Domain Name, whereas torproject.org is not an Onion Domain Name.
-
-**Online Certificate Status Protocol**: An online Certificate‐checking protocol that enables
-
-relying‐party application software to determine the status of an identified Certificate. See also OCSP Responder.
+**Online Certificate Status Protocol**: An online Certificate‐checking protocol that enables relying‐party application software to determine the status of an identified Certificate. See also OCSP Responder.
 
 **Parent Company**: A company that Controls a Subsidiary Company.
 
@@ -812,39 +772,23 @@ relying‐party application software to determine the status of an identified Ce
 
 **Pending Prohibition**: The use of a behavior described with this label is highly discouraged, as it is planned to be deprecated and will likely be designated as must not in the future.
 
-**Public Key**: The key of a Key Pair that may be publicly disclosed by the holder of the
+**Public Key**: The key of a Key Pair that may be publicly disclosed by the holder of the corresponding Private Key, and that is used by a Relying Party to verify Digital Signatures created with the holder’s corresponding Private Key and/or to encrypt messages so that they can be decrypted only with the holder’s corresponding Private Key.
 
-corresponding Private Key, and that is used by a Relying Party to verify Digital Signatures created with the holder’s corresponding Private Key and/or to encrypt messages so that they can be decrypted only with the holder’s corresponding Private Key.
+**Public Key Infrastructure**: A set of hardware, software, people, procedures, rules, policies, and obligations used to facilitate the trustworthy creation, issuance, management, and use of Certificates and keys based on Public Key Cryptography.
 
-**Public Key Infrastructure**: A set of hardware, software, people, procedures, rules, policies, and obligations used to facilitate the trustworthy creation, issuance, management, and use of
-
-Certificates and keys based on Public Key Cryptography.
-
-**Publicly‐Trusted Certificate**: A Certificate that is trusted by virtue of the fact that its
-
-corresponding Root Certificate is distributed as a trust anchor in widely‐available application
-
-software.
+**Publicly‐Trusted Certificate**: A Certificate that is trusted by virtue of the fact that its corresponding Root Certificate is distributed as a trust anchor in widely‐available application software.
 
 **Qualified Auditor**: A natural person or Legal Entity that meets the requirements of Section 8.2.
 
 **Random Value**: A value specified by a CA to the Applicant that exhibits at least 112 bits of entropy.
 
-**Registered Domain Name**: A Domain Name that has been registered with a Domain Name
+**Registered Domain Name**: A Domain Name that has been registered with a Domain Name Registrar.
 
-Registrar.
-
-**Registration Authority (RA)**: Any Legal Entity that is responsible for the identification and
-
-authentication of subjects of Certificates but is not a CA and hence does not sign or issue
-
-Certificates. An RA may assist in the Certificate application or revocation process. When “RA” is used as an adjective to describe a role or function, it does not necessarily imply a separate body but can be part of the CA.
+**Registration Authority (RA)**: Any Legal Entity that is responsible for the identification and authentication of subjects of Certificates but is not a CA and hence does not sign or issue Certificates. An RA may assist in the Certificate application or revocation process. When “RA” is used as an adjective to describe a role or function, it does not necessarily imply a separate body but can be part of the CA.
 
 **Reliable Data Source**: An identification document or data source used to verify Subject Identity Information that is generally recognized among commercial enterprises and governments as reliable and created by a third-party for a purpose other than the Applicant obtaining a Certificate.
 
-**Reliable Method of Communication**: A method of communication, such as a postal/courier
-
-delivery address, telephone number, or email address verified using a source other than the Applicant Representative.
+**Reliable Method of Communication**: A method of communication, such as a postal/courier delivery address, telephone number, or email address verified using a source other than the Applicant Representative.
 
 **Relying Party**: Any natural person or Legal Entity that relies on a Valid Certificate. An Application Software Supplier is not considered a Relying Party when software distributed by such a Supplier merely displays information relating to a Certificate.
 
@@ -863,19 +807,13 @@ A Request Token that does not include a timestamp is valid for single use, and t
 The binding shall use a digital signature algorithm or a cryptographic hash algorithm at least as strong as that to be used in signing the Certificate request.
 
 **Note**: Examples of Request Tokens include, but are not limited to:
-
 i. a hash of the public key; or
-
 ii. a hash of the Subject Public Key Info [X.509]; or
-
 iii. a hash of a PKCS\#10 CSR.
 
 A Request Token may also be concatenated with a timestamp or other data. If a CA wanted to always use a hash of a PKCS\#10 CSR as a Request Token and did not want to incorporate a timestamp and did want to allow Certificate key re‐use, then the applicant might use the challenge password in the creation of a CSR with OpenSSL to ensure uniqueness even if the subject and key are identical between subsequent requests.
 
-**Note**: This simplistic shell command produces a Request Token, which has a timestamp and a hash of a CSR. echo \`date -u +%Y%m%d%H%M\` \`sha256sum \<r2.csr\` \\\| sed "s/[ -]//g"
-
-The script outputs:
-
+**Note**: This simplistic shell command produces a Request Token, which has a timestamp and a hash of a CSR. echo \`date -u +%Y%m%d%H%M\` \`sha256sum \<r2.csr\` \\\| sed "s/[ -]//g" The script outputs:
 201602251811c9c863405fe7675a3988b97664ea6baf442019e4e52fa335f406f7c5f26cf14f
 
 **Required Website Content**: A Random Value or a Request Token, together with additional information that uniquely identifies the Subscriber, as specified by the CA.
@@ -883,9 +821,7 @@ The script outputs:
 **Requirements**: The Baseline Requirements found in the Baseline Requirements for the Issuance and Management of Publicly‐Trusted Certificates.
 
 **Reserved IP Address**: An IPv4 or IPv6 address that is contained in the address block of any entry in either of the following IANA registries:
-
 <https://www.iana.org/assignments/iana‐ipv4‐special‐registry/iana‐ipv4‐special‐registry.xhtml>
-
 <https://www.iana.org/assignments/iana‐ipv6‐special‐registry/iana‐ipv6‐special‐registry.xhtml>
 
 **Root CA**: The top-level Certification Authority whose Root Certificate is distributed by Application Software Suppliers and issues Subordinate CA Certificates.
@@ -900,9 +836,7 @@ The script outputs:
 
 **Subordinate CA**: A Certification Authority whose Certificate is signed by the Root CA or another Subordinate CA.
 
-**Subscriber**: A natural person or Legal Entity to whom a Certificate is issued and who is legally
-
-bound by a Subscriber Agreement or Terms of Use.
+**Subscriber**: A natural person or Legal Entity to whom a Certificate is issued and who is legally bound by a Subscriber Agreement or Terms of Use.
 
 **Subscriber Agreement**: An agreement between the CA and the Applicant/Subscriber that specifies the rights and responsibilities of the parties.
 
@@ -920,13 +854,9 @@ bound by a Subscriber Agreement or Terms of Use.
 
 **Valid Certificate**: A Certificate that passes the validation procedure specified in RFC 5280.
 
-**Validation Specialist**: Someone who performs the information verification duties specified by
+**Validation Specialist**: Someone who performs the information verification duties specified by these Requirements.
 
-these Requirements.
-
-**Validity Period**: From RFC 5280 (http://tools.ietf.org/html/rfc5280): “The period of time from
-
-notBefore through notAfter, inclusive.”
+**Validity Period**: From RFC 5280 (http://tools.ietf.org/html/rfc5280): “The period of time from notBefore through notAfter, inclusive.”
 
 **WHOIS**: Information retrieved directly from the Domain Name Registrar or registry operator via the protocol defined in RFC 3912, the Registry Data Access Protocol defined in RFC 7482, or an HTTPS website.
 
@@ -1219,8 +1149,11 @@ For end-entity certificates, the Saudi National SSL CA, also acting as its own R
 
 
 The Certificate applicant must demonstrate that it rightfully holds the private key corresponding to the public key to be listed in the Certificate.
+
 The Issuing CA must generate a Certificate Signing Request (CSR) in PKCS\#10 format, signed with its Private Key, and the Saudi National SSL Root CA validates it with the Issuing CA’s Public Key.  This requirement does not apply where the Root CA generates a key pair on behalf of the Issuing CA.
+
 When key generation is performed under the Saudi National SSL’s direct control, proof of possession is not required.
+
 Subscribers must prove possession of the Private Key corresponding to the Public Key registered with the Saudi National SSL CA. This can be proved by submitting a PKCS\#10 Certificate Signing Request (CSR) signed using the private key.
 
 <a id="3-2-2-authentication-of-organization-identity"></a>
@@ -2365,52 +2298,55 @@ The Saudi National SSL makes available to its personnel its CP and CPS, and any 
 ### 5.4.1 Types of Events Recorded
 
 
-Audit logs are generated for events relating to the security and services of the Saudi National SSL, including but not limited to, Certificate systems, Certificate Management Systems, RA system, the Saudi National SSL Root CA and the Saudi National SSL CA. The security audit logs for each auditable event defined in this section are maintained in accordance with the SSL PKI Logging, Audit Recording and Archiving Policy. Where possible, the audit logs will be automatically generated. Where this is not possible, a logbook, signed scripts, paper form, or other physical mechanism will be used. The security audit logs, both electronic and non-electronic, will be retained and made available during compliance audits.
+Audit logs are generated for events relating to the security and services of the Saudi National SSL, including but not limited to Certificate Systems, Certificate Management Systems, RA systems, the Saudi National SSL Root CA, and the Saudi National SSL CA. The security audit logs for each auditable event defined in this section are maintained in accordance with the SSL PKI Logging, Audit Recording, and Archiving Policy. Where possible, the audit logs will be automatically generated. Where this is not possible, a logbook, signed scripts, paper form, or other physical mechanism will be used. The security audit logs, both electronic and non-electronic, will be retained and made available during compliance audits.
 
-The Saudi National SSL ensures all events relating to the following events are logged in a manner to ensure the traceability to a person in a trusted role for any action required for CA services:
+The Saudi National SSL ensures all events relating to the following are logged in a manner that ensures traceability to a person in a trusted role for any action required for CA services:
 
-1\. CA key lifecycle management events
-2\. CA and Subscriber Certificate lifecycle management events
-3\. Security events
+1. CA key lifecycle management events  
+2. CA and Subscriber Certificate lifecycle management events  
+3. Security events  
 
 The Saudi National SSL CA records at least the following events:
 
-1.  CA key lifecycle management events, including:
- 1.  Key generation, backup, storage, recovery, archival, and destruction;
-    -   Withdrawal of keying material from service;
-    -   Identity of the entity authorizing a key management operation,
-    -   Identity of the entity handling any keying material (such as key components or keys stored in portable devices or media);
-    -   Compromise of a private key;
-    
-  2.  Cryptographic device lifecycle management events:
-    -   device receipt and installation;
-    -   placing into or removing a device from storage;
-    -   device activation and usage;
-    -   device changes in the state of use
-    
-1.  CA and Subscriber Certificate lifecycle management events, including:
-    1.  Certificate requests, renewal, and revocation;
-    2.  Issuance of Certificates;
-    3.  All verification activities stipulated in this CP and CPS;
-    4.  Acceptance and rejection of certificate requests;
-    5.  Generation of Certificate Revocation Lists.
-    6.  Signing of OCSP Responses; and
-    7.  Introduction of new Certificate Profiles and retirement of existing Certificate Profiles.
-1.  Security events, including:
-  1.  Successful and unsuccessful PKI system access attempts;
-    2.  PKI and security system actions performed;
-    3.  Security profile changes;
-    4.  Installation, update and removal of software on a Certificate System;
-    5.  System crashes, hardware failures, and other anomalies;
-    6.  Relevant router and firewall activities (as described in Section (5.4.1.1);
-    7.  Entries to and exits from the CA facility.
+1. **CA key lifecycle management events, including:**
+		
+		1. Key generation, backup, storage, recovery, archival, and destruction  
+		- Withdrawal of keying material from service  
+		- Identity of the entity authorizing a key management operation  
+		- Identity of the entity handling any keying material (such as key components or keys stored in portable devices or media)  
+		- Compromise of a private key  
+
+	2. **Cryptographic device lifecycle management events:**
+		- Device receipt and installation  
+		- Placing into or removing a device from storage  
+		- Device activation and usage  
+		- Device changes in the state of use  
+
+2. **CA and Subscriber Certificate lifecycle management events, including:**
+		
+		1. Certificate requests, renewal, and revocation  
+		2. Issuance of Certificates  
+		3. All verification activities stipulated in this CP and CPS  
+		4. Acceptance and rejection of certificate requests  
+		5. Generation of Certificate Revocation Lists  
+		6. Signing of OCSP Responses  
+		7. Introduction of new Certificate Profiles and retirement of existing Certificate Profiles  
+
+3. **Security events, including:**
+ 
+ 1. Successful and unsuccessful PKI system access attempts  
+ 2. PKI and security system actions performed  
+ 3. Security profile changes  
+ 4. Installation, update, and removal of software on a Certificate System  
+ 5. System crashes, hardware failures, and other anomalies  
+ 6. Relevant router and firewall activities (as described in Section 5.4.1.1)  
+ 7. Entries to and exits from the CA facility  
 
 At a minimum, each audit record includes the following (either recorded automatically or manually) elements:
 
--   Date and time of the entry;
--   Identity of the person or entity making the journal entry; and
--   Description of the entry.
-
+- Date and time of the entry  
+- Identity of the person or entity making the journal entry  
+- Description of the entry  
 
 
 <a id="5-4-1-1-router-and-firewall-activities-logs"></a>
