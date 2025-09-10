@@ -2662,18 +2662,36 @@ Key pairs shall be sufficient to prevent others from determining the key pair’
 The following are algorithm types and key sizes for CAs and End Entity certificates in the Saudi National SSL:
 
 **Root CA Certificate**
-|         |     |
-|-------------------------|------------|
-| Digest algorithm        | SHA‐512    |
-|-------------------------|------------|
-| RSA modulus size (bits) | 4096 bits  |
+
+
+<table>
+<tbody>
+<tr>
+<td>Digest algorithm </td>
+<td>SHA‐512 </td>
+</tr>
+<tr>
+<td>RSA modulus size (bits) </td>
+<td>4096 bits </td>
+</tr>
+</tbody>
+</table>
 
 **Issuing CA and End Entity Certificates**
-|         |     |
-|-------------------------|------------|
-| Digest algorithm        | SHA-256    |
-|-------------------------|------------|
-| RSA modulus size (bits) | 3072 bits  |
+
+<table>
+<tbody>
+<tr>
+<td>Digest algorithm </td>
+<td>SHA‐256 </td>
+</tr>
+<tr>
+<td>RSA modulus size (bits) </td>
+<td>3072 bits </td>
+</tr>
+</tbody>
+</table>
+
 
 <a id="6-1-6-public-key-parameters-generation-and-quality-checking"></a>
 ### 6.1.6 Public Key Parameters Generation and Quality Checking
@@ -3088,11 +3106,6 @@ CRLs have the following extensions:
 </tr>
 </tbody>
 </table>
-
-
-| CRL Number:                   | Monotonically increasing serial number for each CRL                               |
-| Authority Key Identifier:     | AKI of the issuing CA for chaining/validation requirements                        |
-| Reason Code:                  | Specify reason for revocation in list of reason codes in section 7.2, if included |
 
 When possible, the Saudi National SSL must use Delta CRLs.
 <a id="7-3-ocsp-profile"></a>
