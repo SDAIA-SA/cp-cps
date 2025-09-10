@@ -645,9 +645,7 @@ Meaningful changes to this CP and CPS will be shown by a new version number and 
 **Applicant Representative:** A natural person or human sponsor who is either the Applicant, employed by the Applicant, or an authorized agent who has express authority to represent the Applicant:
 
 i. who signs and submits or approves a Certificate request on behalf of the Applicant, and/or
-
 ii. who signs and submits a Subscriber Agreement on behalf of the Applicant, and/or
-
 iii. who acknowledges the Terms of Use on behalf of the Applicant when the Applicant is an Affiliate of the CA, or is the CA.
 
 **Application Software Supplier:** A supplier of Internet browser software or other relying‐party application software that displays or uses Certificates and incorporates Root Certificates.
@@ -796,20 +794,19 @@ iii. a Network Information Center (including their affiliates, contractors, dele
 
 **Request Token**: A value derived in a method specified by the CA which binds this demonstration of control to the Certificate request. The CA should define within its CPS (or a document referenced by the CPS) the format and method of Request Tokens it accepts.
 
-The Request Token shall incorporate the key used in the Certificate request.
-A Request Token may include a timestamp to indicate when it was created.
-A Request Token may include other information to ensure its uniqueness.
-A Request Token with a timestamp shall remain valid for 30 days from creation.
-A Request Token that includes a timestamp shall be treated as invalid if its timestamp is in the future.
-
+The Request Token shall incorporate the key used in the Certificate request.  
+A Request Token may include a timestamp to indicate when it was created.  
+A Request Token may include other information to ensure its uniqueness.  
+A Request Token with a timestamp shall remain valid for 30 days from creation.  
+A Request Token that includes a timestamp shall be treated as invalid if its timestamp is in the future.  
 A Request Token that does not include a timestamp is valid for single use, and the CA shall not re‐use it for subsequent validation.
 
 The binding shall use a digital signature algorithm or a cryptographic hash algorithm at least as strong as that to be used in signing the Certificate request.
 
-**Note**: Examples of Request Tokens include, but are not limited to:
-i. a hash of the public key; or
-ii. a hash of the Subject Public Key Info [X.509]; or
-iii. a hash of a PKCS\#10 CSR.
+**Note**: Examples of Request Tokens include, but are not limited to:  
+i. a hash of the public key; or  
+ii. a hash of the Subject Public Key Info [X.509]; or  
+iii. a hash of a PKCS\#10 CSR.  
 
 A Request Token may also be concatenated with a timestamp or other data. If a CA wanted to always use a hash of a PKCS\#10 CSR as a Request Token and did not want to incorporate a timestamp and did want to allow Certificate key re‐use, then the applicant might use the challenge password in the creation of a CSR with OpenSSL to ensure uniqueness even if the subject and key are identical between subsequent requests.
 
@@ -820,8 +817,8 @@ A Request Token may also be concatenated with a timestamp or other data. If a CA
 
 **Requirements**: The Baseline Requirements found in the Baseline Requirements for the Issuance and Management of Publicly‐Trusted Certificates.
 
-**Reserved IP Address**: An IPv4 or IPv6 address that is contained in the address block of any entry in either of the following IANA registries:
-<https://www.iana.org/assignments/iana‐ipv4‐special‐registry/iana‐ipv4‐special‐registry.xhtml>
+**Reserved IP Address**: An IPv4 or IPv6 address that is contained in the address block of any entry in either of the following IANA registries:  
+<https://www.iana.org/assignments/iana‐ipv4‐special‐registry/iana‐ipv4‐special‐registry.xhtml>  
 <https://www.iana.org/assignments/iana‐ipv6‐special‐registry/iana‐ipv6‐special‐registry.xhtml>
 
 **Root CA**: The top-level Certification Authority whose Root Certificate is distributed by Application Software Suppliers and issues Subordinate CA Certificates.
@@ -1100,7 +1097,8 @@ For end-entity certificates, the Saudi National SSL CA, also acting as its own R
          6.  E-mail address
          7.  Signature
   
-      Saudi National SSL CA advices requesters to secure communications through the use of encryption. If email encryption is not an option, the requester must consider encrypting the sensitive data (e.g. Certificate Request Form).
+      Saudi National SSL CA advices requesters to secure communications through the use of encryption. If email encryption is not an option, the requester must consider encrypting the sensitive data (e.g. Certificate Request Form).  
+
       If the certificate requester is not legally authorized to request a certificate in the name of the organization, then additional information must be provided of a legal representative of the organization (hereby called the ‘approver’).
       
     2.  Approver information
@@ -2448,12 +2446,12 @@ Archived audit logs (as outlined in Section 5.5.1 shall be retained for at least
 
 Additionally, the Saudi National SSL shall retain, for at least two (2) years:
 
-1.All archived documentation related to the security of Certificate Systems, Certificate Management Systems, the RA system, the Saudi National SSL Root CA System, the Saudi National SSL CA system (as outlined in Section 5.5.1); and
-2.All archived documentation relating to the verification, issuance, and revocation of Certificate requests and Certificates (as outlined in Section 5.5.1) after the later occurrence of:
+1. All archived documentation related to the security of Certificate Systems, Certificate Management Systems, the RA system, the Saudi National SSL Root CA System, and the Saudi National SSL CA system (as outlined in Section 5.5.1); and  
 
-	1\. such records and documentation were last relied upon in the verification, issuance, or revocation of Certificate requests and Certificates; or
+2. All archived documentation relating to the verification, issuance, and revocation of Certificate requests and Certificates (as outlined in Section 5.5.1) after the later occurrence of:  
 
-	2\. the expiration of the Subscriber Certificates relying upon such records and documentation.
+   1. Such records and documentation were last relied upon in the verification, issuance, or revocation of Certificate requests and Certificates; or  
+   2. The expiration of the Subscriber Certificates relying upon such records and documentation.  
 
 <a id="5-5-3-protection-of-archive"></a>
 ### 5.5.3 Protection of Archive
@@ -2664,14 +2662,14 @@ Key pairs shall be sufficient to prevent others from determining the key pair’
 The following are algorithm types and key sizes for CAs and End Entity certificates in the Saudi National SSL:
 
 **Root CA Certificate**
-
+|         |     |
 |-------------------------|------------|
 | Digest algorithm        | SHA‐512    |
 |-------------------------|------------|
 | RSA modulus size (bits) | 4096 bits  |
 
 **Issuing CA and End Entity Certificates**
-
+|         |     |
 |-------------------------|------------|
 | Digest algorithm        | SHA-256    |
 |-------------------------|------------|
@@ -3074,9 +3072,27 @@ The Saudi National SSL issues X.509 version two (v2) CRLs in compliance with RFC
 
 CRLs have the following extensions:
 
-| **CRL Number:**                   | Monotonically increasing serial number for each CRL                               |
-| **Authority Key Identifier:**     | AKI of the issuing CA for chaining/validation requirements                        |
-| **Reason Code:**                  | Specify reason for revocation in list of reason codes in section 7.2, if included |
+<table>
+<tbody>
+<tr>
+<td>CRL Number: </td>
+<td>Monotonically increasing serial number for each CRL</td>
+</tr>
+<tr>
+<td>Authority Key Identifier:  </td>
+<td> AKI of the issuing CA for chaining/validation requirements</td>
+</tr>
+<tr>
+<td>Reason Code:  </td>
+<td> Specify reason for revocation in list of reason codes in section 7.2, if included</td>
+</tr>
+</tbody>
+</table>
+
+
+| CRL Number:                   | Monotonically increasing serial number for each CRL                               |
+| Authority Key Identifier:     | AKI of the issuing CA for chaining/validation requirements                        |
+| Reason Code:                  | Specify reason for revocation in list of reason codes in section 7.2, if included |
 
 When possible, the Saudi National SSL must use Delta CRLs.
 <a id="7-3-ocsp-profile"></a>
