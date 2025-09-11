@@ -2309,13 +2309,13 @@ The Saudi National SSL CA records at least the following events:
 
 1. CA key lifecycle management events, including:	
 		
-	1. Key generation, backup, storage, recovery, archival, and destruction  
+	a. Key generation, backup, storage, recovery, archival, and destruction  
 		- Withdrawal of keying material from service  
 		- Identity of the entity authorizing a key management operation  
 		- Identity of the entity handling any keying material (such as key components or keys stored in portable devices or media)  
 		- Compromise of a private key  
 
-	2. Cryptographic device lifecycle management events:
+	b. Cryptographic device lifecycle management events:
 		- Device receipt and installation  
 		- Placing into or removing a device from storage  
 		- Device activation and usage  
@@ -2323,23 +2323,23 @@ The Saudi National SSL CA records at least the following events:
 
 2. CA and Subscriber Certificate lifecycle management events, including:
 		
-		1. Certificate requests, renewal, and revocation  
-		2. Issuance of Certificates  
-		3. All verification activities stipulated in this CP and CPS  
-		4. Acceptance and rejection of certificate requests  
-		5. Generation of Certificate Revocation Lists  
-		6. Signing of OCSP Responses  
-		7. Introduction of new Certificate Profiles and retirement of existing Certificate Profiles  
+		a. Certificate requests, renewal, and revocation  
+		b. Issuance of Certificates  
+		c. All verification activities stipulated in this CP and CPS  
+		d. Acceptance and rejection of certificate requests  
+		e. Generation of Certificate Revocation Lists  
+		f. Signing of OCSP Responses  
+		g. Introduction of new Certificate Profiles and retirement of existing Certificate Profiles  
 
 3. Security events, including:
  
- 		1. Successful and unsuccessful PKI system access attempts  
- 		2. PKI and security system actions performed  
- 		3. Security profile changes  
- 		4. Installation, update, and removal of software on a Certificate System  
- 		5. System crashes, hardware failures, and other anomalies  
- 		6. Relevant router and firewall activities (as described in Section 5.4.1.1)  
- 		7. Entries to and exits from the CA facility  
+ 		a. Successful and unsuccessful PKI system access attempts  
+ 		b. PKI and security system actions performed  
+ 		c. Security profile changes  
+ 		d. Installation, update, and removal of software on a Certificate System  
+ 		e. System crashes, hardware failures, and other anomalies  
+ 		f. Relevant router and firewall activities (as described in Section 5.4.1.1)  
+ 		g. Entries to and exits from the CA facility  
 
 At a minimum, each audit record includes the following (either recorded automatically or manually) elements:
 
@@ -3724,6 +3724,7 @@ No stipulation.
 | Extended Key Usage              | 2.5.29.37            | FALSE        |                             |
 | OCSP Signing                    |                      |              |                             |
 | OCSP Signing                    |                      |              |                             |
+
 
 
 
