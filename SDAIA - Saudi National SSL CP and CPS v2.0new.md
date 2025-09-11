@@ -2321,8 +2321,7 @@ The Saudi National SSL CA records at least the following events:
 		- Device activation and usage  
 		- Device changes in the state of use  
 
-2. CA and Subscriber Certificate lifecycle management events, including:
-		
+2. CA and Subscriber Certificate lifecycle management events, including:  
 		a. Certificate requests, renewal, and revocation  
 		b. Issuance of Certificates  
 		c. All verification activities stipulated in this CP and CPS  
@@ -2331,8 +2330,7 @@ The Saudi National SSL CA records at least the following events:
 		f. Signing of OCSP Responses  
 		g. Introduction of new Certificate Profiles and retirement of existing Certificate Profiles  
 
-3. Security events, including:
- 
+3. Security events, including:  
  		a. Successful and unsuccessful PKI system access attempts  
  		b. PKI and security system actions performed  
  		c. Security profile changes  
@@ -3724,6 +3722,7 @@ No stipulation.
 | Extended Key Usage              | 2.5.29.37            | FALSE        |                             |
 | OCSP Signing                    |                      |              |                             |
 | OCSP Signing                    |                      |              |                             |
+
 
 
 
