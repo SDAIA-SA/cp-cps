@@ -2539,9 +2539,9 @@ If any equipment is damaged or rendered inoperative, but the Private Keys are no
 If the Saudi National SSL Root CA or Saudi National SSL CA signature key is compromised, lost or stolen, or suspected to be compromised, the procedure outlined in this section is carried out:
 
 1.  The Digital Certification General Manager immediately notifies the CA PA and Certificate Authorities Department of the CA Private Key compromise by:
-    1.  meeting in person with the CA PA and Certificate Authorities Department or authorized CA PA delegate; or
-    2.  sending an email to all CA PA members and Certificate Authorities Department ; or
-    3.  contacting by telephone the CA PA or authorized CA PA delegate and Certificate Authorities Department.
+    a)  meeting in person with the CA PA and Certificate Authorities Department or authorized CA PA delegate; or  
+    b)  sending an email to all CA PA members and Certificate Authorities Department ; or  
+    c)  contacting by telephone the CA PA or authorized CA PA delegate and Certificate Authorities Department.  
 2.  The CA PA and Certificate Authorities Department convene an emergency meeting.
 3.  The CA PA investigates the cause of compromise or loss and what measures are to be taken to avoid recurrence with Certificate Authorities Department.
 4.  Notification is sent to Certificate Authorities Department and relying parties to remove the self-signed certificates from applicable trust stores
@@ -3724,6 +3724,7 @@ No stipulation.
 | Extended Key Usage              | 2.5.29.37            | FALSE        |                             |
 | OCSP Signing                    |                      |              |                             |
 | OCSP Signing                    |                      |              |                             |
+
 
 
 
